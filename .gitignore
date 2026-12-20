@@ -1,0 +1,38 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs, caches, editor and OS files
+*.log
+*~
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Datasets (large; download PhiUSIIL separately, see docs/DEVELOPMENT.md)
+datasets/
+model-training/*.csv
+
+# Generated training output (the trainers recreate these)
+model-training/model/
+model-training/tf_model/
+model-training/graphs/
+model-training/graphsTF/
+
+# Local-only project material
+All papers/
+Methodology Diagrams/
+qa-docs/
+Screenshot*.png
+*.docx
+phishing_testing_urls.xlsx
+blacklist/

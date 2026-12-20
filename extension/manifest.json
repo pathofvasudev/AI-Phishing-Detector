@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+
+  "name": "AI Phishing Detector",
+
+  "version": "2.0",
+
+  "description": "AI-based phishing URL detection using machine learning.",
+
+  "permissions": [
+    "tabs",
+    "notifications",
+    "offscreen",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_title": "AI Phishing Detector",
+    "default_popup": "popup.html"
+  },
+
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+
+  "content_security_policy": {
+    "extension_pages":
+      "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+
+        "model/model.onnx",
+
+        "blacklist.json",
+
+        "offscreen.html",
+
+        "offscreen.js",
+
+        "libs/ort.min.js",
+
+        "libs/ort-wasm.wasm",
+
+        "libs/ort-wasm-simd.wasm",
+
+        "libs/ort-wasm-threaded.wasm"
+      ],
+
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
